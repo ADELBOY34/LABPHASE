@@ -1,0 +1,15 @@
+{
+  "name": "task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERN Task Manager (Express, MongoDB, React, Node)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --include=dev --prefix client",
+    "build": "npm run install:all && npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "test:smoke": "node scripts/smoke-test.js"
+  },
+  "engines": { "node": ">=18" }
+}

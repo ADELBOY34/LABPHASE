@@ -1,0 +1,62 @@
+:root {
+  --bg: #f5f6f8; --surface: #fff; --text: #1d2330; --muted: #6b7280;
+  --accent: #3b6cf6; --border: #e1e4ea; --danger: #c62828;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181d; --surface: #20232a; --text: #e8eaf0; --muted: #98a0b0; --border: #333844; --danger: #ff6b6b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+.center { text-align: center; margin-top: 4rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+.error { color: var(--danger); font-size: .9rem; }
+input, button, textarea, select { font: inherit; }
+input, textarea, select { padding: .6rem .7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%; }
+textarea { resize: vertical; font: inherit; }
+h2 { font-size: 1.05rem; margin: 0; }
+button { padding: .6rem 1rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+button.link { background: none; color: var(--accent); padding: .3rem .5rem; }
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 380px; display: grid; gap: .9rem; }
+.card label { display: grid; gap: .3rem; font-size: .9rem; }
+.dash { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem; }
+.dash header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.dash header h1 { margin: 0; }
+.task-form { max-width: none; margin-bottom: 1.5rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.filters { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.tab { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: .35rem .8rem; border-radius: 999px; font-size: .85rem; }
+.tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.count { margin-left: .4rem; opacity: .7; }
+.tasks { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.task { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.task-main { min-width: 0; }
+.desc { margin: .3rem 0 .5rem; color: var(--muted); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meta { display: flex; gap: .7rem; align-items: center; font-size: .85rem; margin-top: .3rem; }
+.overdue { color: var(--danger); font-weight: 600; }
+.prio { text-transform: capitalize; font-size: .75rem; padding: .1rem .5rem; border-radius: 6px; background: var(--border); }
+.prio.high { background: #fde0e0; color: #8a1c1c; }
+.prio.low { background: #e0efe5; color: #1f5e38; }
+.empty { text-align: center; padding: 1.5rem; }
+.actions { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
+.done { text-decoration: line-through; color: var(--muted); }
+.pill { font-size: .8rem; padding: .25rem .7rem; border-radius: 999px; background: var(--border); color: var(--text); }
+.pill.in-progress { background: #f5a524; color: #1d2330; }
+.pill.done { background: #2e9e5b; color: #fff; text-decoration: none; }
+@media (max-width: 520px) { .task { flex-direction: column; } .row { grid-template-columns: 1fr; } }
+.task.editing { display: block; }
+.edit-form { display: grid; gap: .8rem; }
+.edit-form label { display: grid; gap: .3rem; font-size: .9rem; }
+.edit-actions { display: flex; gap: .5rem; }
+button.secondary { background: var(--border); color: var(--text); }
+button.danger { background: var(--danger); color: #fff; padding: .35rem .8rem; }
+.toolbar { display: grid; gap: .8rem; margin-bottom: 1rem; }
+.search { width: 100%; }
+.selects { align-items: end; }
+.selects label { display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
+.selects select { color: var(--text); }
+.clear { justify-self: start; padding-left: 0; }
+.filters { margin-bottom: 0; }
